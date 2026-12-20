@@ -140,6 +140,68 @@ background:radial-gradient(circle at 88% 115%,rgba(255,255,255,.16) 0 34%,transp
 .pick .pf{justify-content:space-between;font-size:8.5px;font-weight:700;opacity:.95}
 .pick.on{border-color:transparent;outline:3px solid var(--teal);outline-offset:2px;transform:translateY(-3px)}
 .pick.on:after{top:-10px;inset-inline-end:auto;left:-10px;width:24px;height:24px;border-radius:50%;background:var(--teal-d);border:2px solid #fff;display:grid;place-items:center;font-size:13px}
+
+/* ===== print list pages / extra tools ===== */
+#t-batches .tools button{flex:0 0 auto}#t-batches .tools{gap:8px}
+@media print{
+body.pr-cards #t-cards,body.pr-batches #t-batches{display:block!important}
+body.pr-cards .tools,body.pr-batches .tools,body.pr-cards #cc{display:none!important}
+body.pr-cards #t-cards .scroll,body.pr-batches #t-batches .scroll{max-height:none;overflow:visible;border:0}
+body.pr-cards table,body.pr-batches table{min-width:0;font-size:11px}
+body.pr-cards table th:last-child,body.pr-cards table td:last-child,body.pr-batches table th:last-child,body.pr-batches table td:last-child{display:none}
+main{zoom:1!important}th,td{padding:4px 6px}tr{break-inside:avoid}
+.b,.pill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== generated card = same look as category cards ===== */
+.grid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.pc{padding:16px 18px 14px;background:radial-gradient(circle at 88% 115%,rgba(255,255,255,.16) 0 30%,transparent 31%),linear-gradient(135deg,var(--c1),var(--c2))}
+.pc:after{display:none}
+.pc:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 12px)}
+.pc>*{position:relative}
+.pc .t{align-items:center;justify-content:flex-start;gap:9px}
+.pc .t .lg{width:30px;height:30px;border-radius:8px;background:#fff var(--logo,none) center/80% no-repeat;flex:none}
+.pc .t b{font-size:11px;line-height:1.15;letter-spacing:.7px}
+.pc .t span:last-child{margin-inline-start:auto;font-size:9px;font-weight:800;letter-spacing:.7px;padding:3px 10px;border:1px solid rgba(255,255,255,.8);border-radius:99px}
+.pc .mid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 12px}
+.pc .a{font-size:46px;line-height:1;margin:0}
+.pc .s{flex:1 1 170px;max-width:215px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.pc .f{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:11px}
+@media print{.pc:before,.pc{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ===== per-batch print view ===== */
+#bprint{display:none}
+#bprint .bh{display:flex;align-items:center;gap:12px;border-bottom:3px solid #00877A;padding-bottom:10px;margin-bottom:12px}
+#bprint .bl{width:44px;height:44px;border-radius:10px;background:#0B1F3A var(--logo,none) center/80% no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#bprint h1{font-size:20px;margin:0}#bprint p{margin:2px 0;font-size:12px;color:#334}
+#bprint table{width:100%;min-width:0;font-size:11.5px;border-collapse:collapse}#bprint th,#bprint td{border:1px solid #cbd5e1;padding:5px 7px;text-align:start}#bprint th{background:#eef3f9}
+#bprint td.m{font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left}
+@media print{body.pr-batch #bprint{display:block!important;color:#000;background:#fff}tr{break-inside:avoid}}
+
+/* ===== print any page with row range ===== */
+#t-batches .tools{gap:8px}#t-log .tools input{flex:1 1 auto}
+#prdlg{position:fixed;inset:0;background:rgba(11,31,58,.55);display:grid;place-items:center;z-index:100;padding:16px}
+#prdlg>div{background:var(--card);color:var(--ink);padding:22px;border-radius:18px;width:min(92vw,380px);box-shadow:var(--sh)}
+#prdlg h3{margin:0 0 4px}#prdlg .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}#prdlg .bt2{display:flex;gap:8px;margin-top:16px}#prdlg .bt2 button{flex:1}
+@media print{
+#prdlg{display:none!important}.pr-x{display:none!important}
+body.pr-log #t-log,body.pr-dash #t-dash{display:block!important}
+body.pr-log .tools,body.pr-dash .tools{display:none!important}
+body.pr-log .scroll,body.pr-dash .scroll{max-height:none;overflow:visible;border:0}
+body.pr-log table{min-width:0;font-size:11px}
+}
+
+/* ===== row numbering (CSS counters; follows visible rows) ===== */
+#tb tbody,#bt tbody,#lg tbody{counter-reset:rn}
+#tb tbody tr,#bt tbody tr,#lg tbody tr{counter-increment:rn}
+#tb th:first-child::before,#bt th:first-child::before,#lg th:first-child::before{content:"#";display:inline-block;min-width:34px;margin-inline-end:8px;color:var(--mut)}
+#tb td:first-child::before,#bt td:first-child::before,#lg td:first-child::before{content:counter(rn);display:inline-block;min-width:34px;margin-inline-end:8px;color:var(--mut);font-weight:800;font-size:12px;font-variant-numeric:tabular-nums}
+#tb td[colspan]::before,#bt td[colspan]::before,#lg td[colspan]::before{content:none!important}
+#tb tr[data-n]>td:first-child::before,#bt tr[data-n]>td:first-child::before,#lg tr[data-n]>td:first-child::before{content:attr(data-n)}
+
+/* ===== refresh toast ===== */
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:120}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast.err{background:var(--red)}.tb:disabled,#ref:disabled{opacity:.7;cursor:progress}@media print{#toast{display:none}}
 </style>
 </head>
 <body>
@@ -155,7 +217,7 @@ background:radial-gradient(circle at 88% 115%,rgba(255,255,255,.16) 0 34%,transp
 
 <main id="app" hidden>
 <p id="note" class="msg np" hidden></p>
-<section id="t-dash" class="np"><div class="card"><h2>لوحة التحكم</h2><p class="sub">ملخص بطاقات الشحن وحالتها.</p><div class="stats" id="stats"></div><h3>التوزيع حسب الفئة</h3><div class="scroll"><table id="byd" style="min-width:600px"></table></div></div></section>
+<section id="t-dash" class="np"><div class="card"><h2>لوحة التحكم</h2><p class="sub">ملخص بطاقات الشحن وحالتها.</p><div class="tools" style="margin-bottom:10px"><button class="o" id="prD" style="flex:0 0 auto">طباعة</button></div><div class="stats" id="stats"></div><h3>التوزيع حسب الفئة</h3><div class="scroll"><table id="byd" style="min-width:600px"></table></div></div></section>
 <section id="t-gen" class="np" hidden><div class="card"><h2>توليد بطاقات جديدة</h2><p class="sub">اختر الفئة وعدد البطاقات؛ تُحفظ في Firebase فوراً ويستعملها الزبائن من الموقع.</p>
 <label>اختر الفئة</label><div class="picks" id="picks"></div>
 <div class="row" style="margin-top:6px"><div><label for="cnt">عدد البطاقات (1 – 500)</label><input id="cnt" type="number" min="1" max="500" value="10"></div>
@@ -164,10 +226,10 @@ background:radial-gradient(circle at 88% 115%,rgba(255,255,255,.16) 0 34%,transp
 <section id="res" class="card" hidden><div class="np"><h2 id="resT"></h2><p class="msg ko">الأرقام السرية (PIN) تظهر الآن فقط ولا تُحفظ بصيغة مقروءة. صدّرها أو اطبعها قبل مغادرة الصفحة.</p>
 <div class="tools" style="margin-top:12px"><button id="csvNew">تصدير CSV</button><button class="o" id="prn">طباعة البطاقات</button><button class="o" id="hide">إخفاء</button></div></div><div class="grid" id="grid"></div></section>
 <section id="t-cards" class="np" hidden><div class="card"><h2>البطاقات المولَّدة</h2><p class="sub">تابع المستعملة وغير المستعملة، وألغِ أو أعد تفعيل أي بطاقة.</p>
-<div class="tools"><select id="fs"></select><select id="fa"></select><input id="q" type="search" placeholder="بحث: رقم تسلسلي، رقم البطاقة، زبون، دفعة"><button class="o" id="ref">تحديث</button><button id="csvAll">تصدير القائمة CSV</button></div>
+<div class="tools"><select id="fs"></select><select id="fa"></select><input id="q" type="search" placeholder="بحث: رقم تسلسلي، رقم البطاقة، زبون، دفعة"><button class="o" id="ref">تحديث</button><button class="o" id="prC">طباعة</button><button id="csvAll">تصدير القائمة CSV</button></div>
 <p id="cc" class="sub"></p><div class="scroll"><table id="tb"></table></div></div></section>
-<section id="t-batches" class="np" hidden><div class="card"><h2>الدفعات</h2><p class="sub">كل عملية توليد = دفعة. يمكنك إلغاء دفعة كاملة (غير المستعمل منها فقط) أو إعادة تفعيلها.</p><div class="scroll"><table id="bt"></table></div></div></section>
-<section id="t-log" class="np" hidden><div class="card"><h2>سجل العمليات (الكل)</h2><p class="sub">شحن الزبائن الناجح والفاشل، التوليد، وتغيير الحالات.</p><input id="lq" type="search" placeholder="بحث في السجل: زبون، بطاقة، عملية، نتيجة" style="margin-bottom:12px"><div class="scroll"><table id="lg" style="min-width:700px"></table></div></div></section>
+<section id="t-batches" class="np" hidden><div class="card"><h2>الدفعات</h2><p class="sub">كل عملية توليد = دفعة. يمكنك إلغاء دفعة كاملة (غير المستعمل منها فقط) أو إعادة تفعيلها.</p><div class="tools"><button class="o" id="prB">طباعة</button><button id="csvB">تصدير الدفعات CSV</button></div><p class="sub" id="bc"></p><div class="scroll"><table id="bt"></table></div></div></section>
+<section id="t-log" class="np" hidden><div class="card"><h2>سجل العمليات (الكل)</h2><p class="sub">شحن الزبائن الناجح والفاشل، التوليد، وتغيير الحالات.</p><div class="tools" style="margin-bottom:12px;flex-wrap:nowrap"><input id="lq" type="search" placeholder="بحث في السجل: زبون، بطاقة، عملية، نتيجة"><button class="o" id="prL" style="flex:0 0 auto">طباعة</button></div><p class="sub" id="lc"></p><div class="scroll"><table id="lg" style="min-width:700px"></table></div></div></section>
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -260,7 +322,7 @@ background:radial-gradient(circle at 88% 115%,rgba(255,255,255,.16) 0 34%,transp
 
 </script>
 <script>
-const DICT={fr:{"Smart Transport · إدارة بطاقات الشحن": "Smart Transport · Gestion des cartes de recharge", "إدارة بطاقات الشحن · تطبيق مستقل": "Gestion des cartes de recharge · application autonome", "لوحة التحكم": "Tableau de bord", "توليد بطاقات": "Générer des cartes", "البطاقات": "Cartes", "الدفعات": "Lots", "السجل": "Journal", "خروج": "Déconnexion", "دخول الجهة المُصدِرة": "Connexion de l’émetteur", "سجّل الدخول لإدارة بطاقات الشحن.": "Connectez-vous pour gérer les cartes de recharge.", "البريد الإلكتروني": "E-mail", "كلمة السر": "Mot de passe", "دخول": "Se connecter", "ملخص بطاقات الشحن وحالتها.": "Résumé des cartes de recharge et de leur statut.", "التوزيع حسب الفئة": "Répartition par valeur", "توليد بطاقات جديدة": "Générer de nouvelles cartes", "اختر الفئة وعدد البطاقات؛ تُحفظ في Firebase فوراً ويستعملها الزبائن من الموقع.": "Choisissez la valeur et le nombre ; les cartes sont enregistrées dans Firebase et utilisables par les clients sur le site.", "اختر الفئة": "Choisir la valeur", "عدد البطاقات (1 – 500)": "Nombre de cartes (1 – 500)", "مدة الصلاحية": "Durée de validité", "اسم الدفعة (اختياري)": "Nom du lot (facultatif)", "توليد البطاقات": "Générer les cartes", "الأرقام السرية (PIN) تظهر الآن فقط ولا تُحفظ بصيغة مقروءة. صدّرها أو اطبعها قبل مغادرة الصفحة.": "Les codes PIN ne sont affichés qu’une seule fois et ne sont pas conservés en clair. Exportez-les ou imprimez-les avant de quitter la page.", "تصدير CSV": "Exporter CSV", "طباعة البطاقات": "Imprimer les cartes", "إخفاء": "Masquer", "البطاقات المولَّدة": "Cartes générées", "تابع المستعملة وغير المستعملة، وألغِ أو أعد تفعيل أي بطاقة.": "Suivez les cartes utilisées ou non, annulez ou réactivez une carte.", "تحديث": "Actualiser", "تصدير القائمة CSV": "Exporter la liste CSV", "بحث: رقم تسلسلي، رقم البطاقة، زبون، دفعة": "Recherche : série, numéro, client, lot", "بحث في السجل: زبون، بطاقة، عملية، نتيجة": "Recherche dans le journal : client, carte, opération, résultat", "كل عملية توليد = دفعة. يمكنك إلغاء دفعة كاملة (غير المستعمل منها فقط) أو إعادة تفعيلها.": "Chaque génération = un lot. Vous pouvez annuler un lot entier (cartes non utilisées uniquement) ou le réactiver.", "سجل العمليات (الكل)": "Journal des opérations (toutes)", "شحن الزبائن الناجح والفاشل، التوليد، وتغيير الحالات.": "Recharges réussies et échouées, générations et changements de statut.", "نشطة ✓": "Active ✓", "مستعملة": "Utilisée", "ملغاة": "Annulée", "منتهية": "Expirée", "فئة غير مسموحة.": "Valeur non autorisée.", "أدخل عدداً بين 1 و 500.": "Saisissez un nombre entre 1 et 500.", "مدة غير صالحة.": "Durée invalide.", "لا يمكن تغيير بطاقة مستعملة.": "Impossible de modifier une carte utilisée.", "البطاقة غير موجودة.": "Carte introuvable.", "ليست لديك صلاحية: تحقق من قواعد Firestore ومن وثيقة issuers.": "Accès refusé : vérifiez les règles Firestore et le document issuers.", "حدث خطأ:": "Erreur :", "البريد أو كلمة السر غير صحيحة.": "E-mail ou mot de passe incorrect.", "هذا الحساب غير مصرّح له بإصدار البطاقات.": "Ce compte n’est pas autorisé à émettre des cartes.", "خطأ في الواجهة:": "Erreur d’interface :", "{n} شهر": "{n} mois", "كل الحالات": "Tous les statuts", "كل الفئات": "Toutes les valeurs", "تم توليد {n} بطاقة من فئة {a} DA وحفظها في قاعدة البيانات.": "{n} carte(s) de {a} DA générée(s) et enregistrée(s) dans la base de données.", "تم توليد {n} بطاقة": "{n} carte(s) générée(s)", "دج": "DA", "إجمالي البطاقات": "Total des cartes", "نشطة (غير مستعملة)": "Actives (non utilisées)", "ملغاة / منتهية": "Annulées / expirées", "قيمة المستعمل": "Valeur utilisée", "الفئة": "Valeur", "الإجمالي": "Total", "نشطة": "Actives", "ملغاة/منتهية": "Annulées/expirées", "نسبة الاستعمال": "Taux d’utilisation", "{n} بطاقة": "{n} carte(s)", "تُعرض آخر 1000 بطاقة فقط": "Seules les 1000 dernières cartes sont affichées", "أول 500 في الجدول، والتصدير يشمل الكل": "Les 500 premières dans le tableau, l’export inclut tout", "الرقم التسلسلي": "N° de série", "رقم البطاقة": "N° de carte", "الحالة": "Statut", "تاريخ الإنشاء": "Créée le", "الانتهاء": "Expire le", "استعملها": "Utilisée par", "تاريخ الاستعمال": "Date d’utilisation", "إجراء": "Action", "إعادة تفعيل": "Réactiver", "إلغاء": "Annuler", "لا توجد بطاقات.": "Aucune carte.", "الدفعة": "Lot", "العدد": "Nombre", "المستعمل": "Utilisées", "الإنشاء": "Création", "بواسطة": "Par", "إلغاء الدفعة": "Annuler le lot", "تفعيل الدفعة": "Réactiver le lot", "لا توجد دفعات (الدفعات القديمة تظهر هنا أيضاً إن وُجدت).": "Aucun lot (les anciens lots s’affichent ici s’ils existent).", "استعمال بطاقة": "Utilisation de carte", "تغيير حالة": "Changement de statut", "الوقت": "Date", "العملية": "Opération", "الزبون / المُصدِر": "Client / Émetteur", "البطاقة": "Carte", "النتيجة": "Résultat", "ناجحة ✓": "Réussie ✓", "فاشلة ✕": "Échouée ✕", "تم تحديث {n} بطاقة.": "{n} carte(s) mise(s) à jour.", "تم تغيير حالة البطاقة.": "Statut de la carte modifié.", "إلغاء كل البطاقات غير المستعملة في هذه الدفعة؟": "Annuler toutes les cartes non utilisées de ce lot ?", "إعادة تفعيل البطاقات الملغاة في هذه الدفعة؟": "Réactiver les cartes annulées de ce lot ?"},en:{"Smart Transport · إدارة بطاقات الشحن": "Smart Transport · Recharge card management", "إدارة بطاقات الشحن · تطبيق مستقل": "Recharge card management · standalone app", "لوحة التحكم": "Dashboard", "توليد بطاقات": "Generate cards", "البطاقات": "Cards", "الدفعات": "Batches", "السجل": "Log", "خروج": "Sign out", "دخول الجهة المُصدِرة": "Issuer sign-in", "سجّل الدخول لإدارة بطاقات الشحن.": "Sign in to manage recharge cards.", "البريد الإلكتروني": "Email", "كلمة السر": "Password", "دخول": "Sign in", "ملخص بطاقات الشحن وحالتها.": "Summary of recharge cards and their status.", "التوزيع حسب الفئة": "Breakdown by value", "توليد بطاقات جديدة": "Generate new cards", "اختر الفئة وعدد البطاقات؛ تُحفظ في Firebase فوراً ويستعملها الزبائن من الموقع.": "Choose the value and quantity; cards are saved to Firebase and customers can redeem them on the site.", "اختر الفئة": "Choose the value", "عدد البطاقات (1 – 500)": "Number of cards (1 – 500)", "مدة الصلاحية": "Validity", "اسم الدفعة (اختياري)": "Batch name (optional)", "توليد البطاقات": "Generate cards", "الأرقام السرية (PIN) تظهر الآن فقط ولا تُحفظ بصيغة مقروءة. صدّرها أو اطبعها قبل مغادرة الصفحة.": "PINs are shown only now and are not stored in readable form. Export or print them before leaving this page.", "تصدير CSV": "Export CSV", "طباعة البطاقات": "Print cards", "إخفاء": "Hide", "البطاقات المولَّدة": "Generated cards", "تابع المستعملة وغير المستعملة، وألغِ أو أعد تفعيل أي بطاقة.": "Track used and unused cards, and cancel or restore any card.", "تحديث": "Refresh", "تصدير القائمة CSV": "Export list CSV", "بحث: رقم تسلسلي، رقم البطاقة، زبون، دفعة": "Search: serial, card number, customer, batch", "بحث في السجل: زبون، بطاقة، عملية، نتيجة": "Search log: client, card, operation, result", "كل عملية توليد = دفعة. يمكنك إلغاء دفعة كاملة (غير المستعمل منها فقط) أو إعادة تفعيلها.": "Each generation = one batch. You can cancel a whole batch (unused cards only) or restore it.", "سجل العمليات (الكل)": "Operations log (all)", "شحن الزبائن الناجح والفاشل، التوليد، وتغيير الحالات.": "Successful and failed recharges, generation and status changes.", "نشطة ✓": "Active ✓", "مستعملة": "Used", "ملغاة": "Cancelled", "منتهية": "Expired", "فئة غير مسموحة.": "Value not allowed.", "أدخل عدداً بين 1 و 500.": "Enter a number between 1 and 500.", "مدة غير صالحة.": "Invalid validity.", "لا يمكن تغيير بطاقة مستعملة.": "A used card cannot be changed.", "البطاقة غير موجودة.": "Card not found.", "ليست لديك صلاحية: تحقق من قواعد Firestore ومن وثيقة issuers.": "Permission denied: check the Firestore rules and the issuers document.", "حدث خطأ:": "Error:", "البريد أو كلمة السر غير صحيحة.": "Incorrect email or password.", "هذا الحساب غير مصرّح له بإصدار البطاقات.": "This account is not authorized to issue cards.", "خطأ في الواجهة:": "Interface error:", "{n} شهر": "{n} month(s)", "كل الحالات": "All statuses", "كل الفئات": "All values", "تم توليد {n} بطاقة من فئة {a} DA وحفظها في قاعدة البيانات.": "{n} card(s) of {a} DA generated and saved to the database.", "تم توليد {n} بطاقة": "{n} card(s) generated", "دج": "DA", "إجمالي البطاقات": "Total cards", "نشطة (غير مستعملة)": "Active (unused)", "ملغاة / منتهية": "Cancelled / expired", "قيمة المستعمل": "Value redeemed", "الفئة": "Value", "الإجمالي": "Total", "نشطة": "Active", "ملغاة/منتهية": "Cancelled/expired", "نسبة الاستعمال": "Usage rate", "{n} بطاقة": "{n} card(s)", "تُعرض آخر 1000 بطاقة فقط": "Only the latest 1000 cards are shown", "أول 500 في الجدول، والتصدير يشمل الكل": "First 500 shown in the table; export includes all", "الرقم التسلسلي": "Serial", "رقم البطاقة": "Card number", "الحالة": "Status", "تاريخ الإنشاء": "Created", "الانتهاء": "Expires", "استعملها": "Redeemed by", "تاريخ الاستعمال": "Redeemed on", "إجراء": "Action", "إعادة تفعيل": "Restore", "إلغاء": "Cancel", "لا توجد بطاقات.": "No cards.", "الدفعة": "Batch", "العدد": "Count", "المستعمل": "Used", "الإنشاء": "Created", "بواسطة": "By", "إلغاء الدفعة": "Cancel batch", "تفعيل الدفعة": "Restore batch", "لا توجد دفعات (الدفعات القديمة تظهر هنا أيضاً إن وُجدت).": "No batches (older batches appear here if any).", "استعمال بطاقة": "Card redemption", "تغيير حالة": "Status change", "الوقت": "Time", "العملية": "Operation", "الزبون / المُصدِر": "Customer / Issuer", "البطاقة": "Card", "النتيجة": "Result", "ناجحة ✓": "Successful ✓", "فاشلة ✕": "Failed ✕", "تم تحديث {n} بطاقة.": "{n} card(s) updated.", "تم تغيير حالة البطاقة.": "Card status changed.", "إلغاء كل البطاقات غير المستعملة في هذه الدفعة؟": "Cancel all unused cards in this batch?", "إعادة تفعيل البطاقات الملغاة في هذه الدفعة؟": "Restore the cancelled cards in this batch?"}};
+const DICT={fr:{"Smart Transport · إدارة بطاقات الشحن": "Smart Transport · Gestion des cartes de recharge", "إدارة بطاقات الشحن · تطبيق مستقل": "Gestion des cartes de recharge · application autonome", "لوحة التحكم": "Tableau de bord", "توليد بطاقات": "Générer des cartes", "البطاقات": "Cartes", "الدفعات": "Lots", "السجل": "Journal", "خروج": "Déconnexion", "دخول الجهة المُصدِرة": "Connexion de l’émetteur", "سجّل الدخول لإدارة بطاقات الشحن.": "Connectez-vous pour gérer les cartes de recharge.", "البريد الإلكتروني": "E-mail", "كلمة السر": "Mot de passe", "دخول": "Se connecter", "ملخص بطاقات الشحن وحالتها.": "Résumé des cartes de recharge et de leur statut.", "التوزيع حسب الفئة": "Répartition par valeur", "توليد بطاقات جديدة": "Générer de nouvelles cartes", "اختر الفئة وعدد البطاقات؛ تُحفظ في Firebase فوراً ويستعملها الزبائن من الموقع.": "Choisissez la valeur et le nombre ; les cartes sont enregistrées dans Firebase et utilisables par les clients sur le site.", "اختر الفئة": "Choisir la valeur", "عدد البطاقات (1 – 500)": "Nombre de cartes (1 – 500)", "مدة الصلاحية": "Durée de validité", "اسم الدفعة (اختياري)": "Nom du lot (facultatif)", "توليد البطاقات": "Générer les cartes", "الأرقام السرية (PIN) تظهر الآن فقط ولا تُحفظ بصيغة مقروءة. صدّرها أو اطبعها قبل مغادرة الصفحة.": "Les codes PIN ne sont affichés qu’une seule fois et ne sont pas conservés en clair. Exportez-les ou imprimez-les avant de quitter la page.", "تصدير CSV": "Exporter CSV", "طباعة البطاقات": "Imprimer les cartes", "إخفاء": "Masquer", "البطاقات المولَّدة": "Cartes générées", "تابع المستعملة وغير المستعملة، وألغِ أو أعد تفعيل أي بطاقة.": "Suivez les cartes utilisées ou non, annulez ou réactivez une carte.", "تحديث": "Actualiser", "تصدير القائمة CSV": "Exporter la liste CSV", "بحث: رقم تسلسلي، رقم البطاقة، زبون، دفعة": "Recherche : série, numéro, client, lot", "بحث في السجل: زبون، بطاقة، عملية، نتيجة": "Recherche dans le journal : client, carte, opération, résultat", "كل عملية توليد = دفعة. يمكنك إلغاء دفعة كاملة (غير المستعمل منها فقط) أو إعادة تفعيلها.": "Chaque génération = un lot. Vous pouvez annuler un lot entier (cartes non utilisées uniquement) ou le réactiver.", "سجل العمليات (الكل)": "Journal des opérations (toutes)", "طباعة": "Imprimer", "من الصف": "De la ligne", "إلى الصف": "À la ligne", "عدد الصفوف: {n}": "Nombre de lignes : {n}", "العدد الإجمالي: {n}": "Total : {n}", "تم التحديث ✓": "Actualisé ✓", "عمليات جديدة: {n}": "Nouvelles opérations : {n}", "بطاقات جديدة: {n}": "Nouvelles cartes : {n}", "إعادة تحميل كاملة": "rechargement complet", "لا يوجد اتصال بالإنترنت أو أن الخادم لا يستجيب.": "Pas de connexion Internet ou le serveur ne répond pas.", "تعذّر تحديث جزء من البيانات.": "Une partie des données n’a pas pu être actualisée.", "لم تُصدّر أو تطبع البطاقات الجديدة بعد، وستضيع الأرقام السرية (PIN) نهائياً. هل تريد المتابعة؟": "Les cartes n’ont pas encore été exportées ni imprimées : les codes PIN seront définitivement perdus. Continuer ?", "تصدير الدفعات CSV": "Exporter les lots CSV", "شحن الزبائن الناجح والفاشل، التوليد، وتغيير الحالات.": "Recharges réussies et échouées, générations et changements de statut.", "نشطة ✓": "Active ✓", "مستعملة": "Utilisée", "ملغاة": "Annulée", "منتهية": "Expirée", "فئة غير مسموحة.": "Valeur non autorisée.", "أدخل عدداً بين 1 و 500.": "Saisissez un nombre entre 1 et 500.", "مدة غير صالحة.": "Durée invalide.", "لا يمكن تغيير بطاقة مستعملة.": "Impossible de modifier une carte utilisée.", "البطاقة غير موجودة.": "Carte introuvable.", "ليست لديك صلاحية: تحقق من قواعد Firestore ومن وثيقة issuers.": "Accès refusé : vérifiez les règles Firestore et le document issuers.", "حدث خطأ:": "Erreur :", "البريد أو كلمة السر غير صحيحة.": "E-mail ou mot de passe incorrect.", "هذا الحساب غير مصرّح له بإصدار البطاقات.": "Ce compte n’est pas autorisé à émettre des cartes.", "خطأ في الواجهة:": "Erreur d’interface :", "{n} شهر": "{n} mois", "كل الحالات": "Tous les statuts", "كل الفئات": "Toutes les valeurs", "تم توليد {n} بطاقة من فئة {a} DA وحفظها في قاعدة البيانات.": "{n} carte(s) de {a} DA générée(s) et enregistrée(s) dans la base de données.", "تم توليد {n} بطاقة": "{n} carte(s) générée(s)", "دج": "DA", "إجمالي البطاقات": "Total des cartes", "نشطة (غير مستعملة)": "Actives (non utilisées)", "ملغاة / منتهية": "Annulées / expirées", "قيمة المستعمل": "Valeur utilisée", "الفئة": "Valeur", "الإجمالي": "Total", "نشطة": "Actives", "ملغاة/منتهية": "Annulées/expirées", "نسبة الاستعمال": "Taux d’utilisation", "{n} بطاقة": "{n} carte(s)", "تُعرض آخر 1000 بطاقة فقط": "Seules les 1000 dernières cartes sont affichées", "أول 500 في الجدول، والتصدير يشمل الكل": "Les 500 premières dans le tableau, l’export inclut tout", "الرقم التسلسلي": "N° de série", "رقم البطاقة": "N° de carte", "الحالة": "Statut", "تاريخ الإنشاء": "Créée le", "الانتهاء": "Expire le", "استعملها": "Utilisée par", "تاريخ الاستعمال": "Date d’utilisation", "إجراء": "Action", "إعادة تفعيل": "Réactiver", "إلغاء": "Annuler", "لا توجد بطاقات.": "Aucune carte.", "الدفعة": "Lot", "العدد": "Nombre", "المستعمل": "Utilisées", "الإنشاء": "Création", "بواسطة": "Par", "إلغاء الدفعة": "Annuler le lot", "تفعيل الدفعة": "Réactiver le lot", "لا توجد دفعات (الدفعات القديمة تظهر هنا أيضاً إن وُجدت).": "Aucun lot (les anciens lots s’affichent ici s’ils existent).", "استعمال بطاقة": "Utilisation de carte", "تغيير حالة": "Changement de statut", "الوقت": "Date", "العملية": "Opération", "الزبون / المُصدِر": "Client / Émetteur", "البطاقة": "Carte", "النتيجة": "Résultat", "ناجحة ✓": "Réussie ✓", "فاشلة ✕": "Échouée ✕", "تم تحديث {n} بطاقة.": "{n} carte(s) mise(s) à jour.", "تم تغيير حالة البطاقة.": "Statut de la carte modifié.", "إلغاء كل البطاقات غير المستعملة في هذه الدفعة؟": "Annuler toutes les cartes non utilisées de ce lot ?", "إعادة تفعيل البطاقات الملغاة في هذه الدفعة؟": "Réactiver les cartes annulées de ce lot ?"},en:{"Smart Transport · إدارة بطاقات الشحن": "Smart Transport · Recharge card management", "إدارة بطاقات الشحن · تطبيق مستقل": "Recharge card management · standalone app", "لوحة التحكم": "Dashboard", "توليد بطاقات": "Generate cards", "البطاقات": "Cards", "الدفعات": "Batches", "السجل": "Log", "خروج": "Sign out", "دخول الجهة المُصدِرة": "Issuer sign-in", "سجّل الدخول لإدارة بطاقات الشحن.": "Sign in to manage recharge cards.", "البريد الإلكتروني": "Email", "كلمة السر": "Password", "دخول": "Sign in", "ملخص بطاقات الشحن وحالتها.": "Summary of recharge cards and their status.", "التوزيع حسب الفئة": "Breakdown by value", "توليد بطاقات جديدة": "Generate new cards", "اختر الفئة وعدد البطاقات؛ تُحفظ في Firebase فوراً ويستعملها الزبائن من الموقع.": "Choose the value and quantity; cards are saved to Firebase and customers can redeem them on the site.", "اختر الفئة": "Choose the value", "عدد البطاقات (1 – 500)": "Number of cards (1 – 500)", "مدة الصلاحية": "Validity", "اسم الدفعة (اختياري)": "Batch name (optional)", "توليد البطاقات": "Generate cards", "الأرقام السرية (PIN) تظهر الآن فقط ولا تُحفظ بصيغة مقروءة. صدّرها أو اطبعها قبل مغادرة الصفحة.": "PINs are shown only now and are not stored in readable form. Export or print them before leaving this page.", "تصدير CSV": "Export CSV", "طباعة البطاقات": "Print cards", "إخفاء": "Hide", "البطاقات المولَّدة": "Generated cards", "تابع المستعملة وغير المستعملة، وألغِ أو أعد تفعيل أي بطاقة.": "Track used and unused cards, and cancel or restore any card.", "تحديث": "Refresh", "تصدير القائمة CSV": "Export list CSV", "بحث: رقم تسلسلي، رقم البطاقة، زبون، دفعة": "Search: serial, card number, customer, batch", "بحث في السجل: زبون، بطاقة، عملية، نتيجة": "Search log: client, card, operation, result", "كل عملية توليد = دفعة. يمكنك إلغاء دفعة كاملة (غير المستعمل منها فقط) أو إعادة تفعيلها.": "Each generation = one batch. You can cancel a whole batch (unused cards only) or restore it.", "سجل العمليات (الكل)": "Operations log (all)", "طباعة": "Print", "من الصف": "From row", "إلى الصف": "To row", "عدد الصفوف: {n}": "Rows: {n}", "العدد الإجمالي: {n}": "Total: {n}", "تم التحديث ✓": "Refreshed ✓", "عمليات جديدة: {n}": "New operations: {n}", "بطاقات جديدة: {n}": "New cards: {n}", "إعادة تحميل كاملة": "full reload", "لا يوجد اتصال بالإنترنت أو أن الخادم لا يستجيب.": "No internet connection or the server is not responding.", "تعذّر تحديث جزء من البيانات.": "Part of the data could not be refreshed.", "لم تُصدّر أو تطبع البطاقات الجديدة بعد، وستضيع الأرقام السرية (PIN) نهائياً. هل تريد المتابعة؟": "The new cards have not been exported or printed yet: the PINs will be lost permanently. Continue?", "تصدير الدفعات CSV": "Export batches CSV", "شحن الزبائن الناجح والفاشل، التوليد، وتغيير الحالات.": "Successful and failed recharges, generation and status changes.", "نشطة ✓": "Active ✓", "مستعملة": "Used", "ملغاة": "Cancelled", "منتهية": "Expired", "فئة غير مسموحة.": "Value not allowed.", "أدخل عدداً بين 1 و 500.": "Enter a number between 1 and 500.", "مدة غير صالحة.": "Invalid validity.", "لا يمكن تغيير بطاقة مستعملة.": "A used card cannot be changed.", "البطاقة غير موجودة.": "Card not found.", "ليست لديك صلاحية: تحقق من قواعد Firestore ومن وثيقة issuers.": "Permission denied: check the Firestore rules and the issuers document.", "حدث خطأ:": "Error:", "البريد أو كلمة السر غير صحيحة.": "Incorrect email or password.", "هذا الحساب غير مصرّح له بإصدار البطاقات.": "This account is not authorized to issue cards.", "خطأ في الواجهة:": "Interface error:", "{n} شهر": "{n} month(s)", "كل الحالات": "All statuses", "كل الفئات": "All values", "تم توليد {n} بطاقة من فئة {a} DA وحفظها في قاعدة البيانات.": "{n} card(s) of {a} DA generated and saved to the database.", "تم توليد {n} بطاقة": "{n} card(s) generated", "دج": "DA", "إجمالي البطاقات": "Total cards", "نشطة (غير مستعملة)": "Active (unused)", "ملغاة / منتهية": "Cancelled / expired", "قيمة المستعمل": "Value redeemed", "الفئة": "Value", "الإجمالي": "Total", "نشطة": "Active", "ملغاة/منتهية": "Cancelled/expired", "نسبة الاستعمال": "Usage rate", "{n} بطاقة": "{n} card(s)", "تُعرض آخر 1000 بطاقة فقط": "Only the latest 1000 cards are shown", "أول 500 في الجدول، والتصدير يشمل الكل": "First 500 shown in the table; export includes all", "الرقم التسلسلي": "Serial", "رقم البطاقة": "Card number", "الحالة": "Status", "تاريخ الإنشاء": "Created", "الانتهاء": "Expires", "استعملها": "Redeemed by", "تاريخ الاستعمال": "Redeemed on", "إجراء": "Action", "إعادة تفعيل": "Restore", "إلغاء": "Cancel", "لا توجد بطاقات.": "No cards.", "الدفعة": "Batch", "العدد": "Count", "المستعمل": "Used", "الإنشاء": "Created", "بواسطة": "By", "إلغاء الدفعة": "Cancel batch", "تفعيل الدفعة": "Restore batch", "لا توجد دفعات (الدفعات القديمة تظهر هنا أيضاً إن وُجدت).": "No batches (older batches appear here if any).", "استعمال بطاقة": "Card redemption", "تغيير حالة": "Status change", "الوقت": "Time", "العملية": "Operation", "الزبون / المُصدِر": "Customer / Issuer", "البطاقة": "Card", "النتيجة": "Result", "ناجحة ✓": "Successful ✓", "فاشلة ✕": "Failed ✕", "تم تحديث {n} بطاقة.": "{n} card(s) updated.", "تم تغيير حالة البطاقة.": "Card status changed.", "إلغاء كل البطاقات غير المستعملة في هذه الدفعة؟": "Cancel all unused cards in this batch?", "إعادة تفعيل البطاقات الملغاة في هذه الدفعة؟": "Restore the cancelled cards in this batch?"}};
 let lang='ar';try{lang=localStorage.getItem('rc_lang')||'ar'}catch(e){}
 if(!['ar','fr','en'].includes(lang))lang='ar';
 function t(s,v){let r=(DICT[lang]&&DICT[lang][s])||s;if(v)for(const k in v)r=r.replace('{'+k+'}',v[k]);return r}
@@ -285,6 +347,7 @@ const grp=s=>String(s).replace(/(\d{4})(?=\d)/g,'$1 '),LOC={ar:'ar-u-nu-latn',fr
 const ST={active:'نشطة ✓',used:'مستعملة',cancelled:'ملغاة',expired:'منتهية'};
 const S={me:null,amount:500,cards:[],log:[],batches:[],gen:null,tab:'dash',f:{q:'',st:'',am:''}};
 const ERR={bad_amount:'فئة غير مسموحة.',bad_count:'أدخل عدداً بين 1 و 500.',bad_validity:'مدة غير صالحة.',used:'لا يمكن تغيير بطاقة مستعملة.',invalid:'البطاقة غير موجودة.','permission-denied':'ليست لديك صلاحية: تحقق من قواعد Firestore ومن وثيقة issuers.'};
+ERR.unavailable=ERR.timeout='لا يوجد اتصال بالإنترنت أو أن الخادم لا يستجيب.';
 const err=e=>{const m=ERR[e.code]||ERR[e.message];return m?t(m):t('حدث خطأ:')+' '+(e.message||e)};
 document.getElementById('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)};
 const note=(t,ok)=>{const n=$('note');n.textContent=t||'';n.className='msg np '+(ok?'ok':'ko');n.hidden=!t;if(t)scrollTo({top:0,behavior:'smooth'})};
@@ -319,15 +382,32 @@ $('gen').onclick=async()=>{const b=$('gen');b.disabled=true;note('');
     renderGen();tab('gen');note(t('تم توليد {n} بطاقة من فئة {a} DA وحفظها في قاعدة البيانات.',{n:S.gen.cards.length,a:S.amount}),true);load()}
   catch(e){console.error(e);note(err(e))}finally{b.disabled=false}};
 function renderGen(){const g=S.gen;$('res').hidden=!g;if(!g)return;$('resT').textContent=t('تم توليد {n} بطاقة',{n:g.cards.length});
-  $('grid').innerHTML=g.cards.map(c=>`<div class="pc dn d${c.amount}"><div class="t"><b>SMART TRANSPORT</b><span>RECHARGE CARD</span></div><div class="a">${c.amount} <i>DA</i></div>
-  <div class="s"><div><em>CODE</em>${grp(c.code)}</div><div><em>PIN</em>${grp(c.pin)}</div></div><div class="f">S/N ${esc(c.serial)} · EXP ${iso(c.expiresAt)}</div></div>`).join('')}
+  $('grid').innerHTML=g.cards.map(c=>`<div class="pc dn d${c.amount}"><div class="t"><span class="lg"></span><b>SMART<br>TRANSPORT</b><span>RECHARGE CARD</span></div><div class="mid"><div class="a">${c.amount} <i>DA</i></div><div class="s"><div><em>CODE</em>${grp(c.code)}</div><div><em>PIN</em>${grp(c.pin)}</div></div></div><div class="f"><span>S/N ${esc(c.serial)} · EXP ${iso(c.expiresAt)}</span><span>بطاقة شحن</span></div></div>`).join('')}
 $('csvNew').onclick=()=>S.gen&&save('smart-transport-new-cards-'+iso(Date.now())+'.csv',RC.csv([['Serial','Card number','PIN','Amount DA','Expires']].concat(S.gen.cards.map(c=>[c.serial,c.code,c.pin,c.amount,iso(c.expiresAt)]))));
 $('prn').onclick=()=>window.print();$('hide').onclick=()=>{S.gen=null;renderGen()};
 
-async function load(){
-  try{const[a,l,b]=await Promise.all([db.collection(RC.C.cards).orderBy('createdAt','desc').limit(1000).get(),db.collection(RC.C.log).orderBy('ts','desc').get(),db.collection(RC.C.batches).orderBy('createdAt','desc').limit(200).get()]);
-    S.cards=a.docs.map(d=>d.data());S.log=l.docs.map(d=>d.data());S.batches=b.docs.map(d=>Object.assign({id:d.id},d.data()));S.trunc=a.size>=1000;render()}
-  catch(e){console.error(e);note(err(e))}}
+/* ===== data loading: one load at a time, partial-failure safe, no stale overwrite ===== */
+let _run=null,_more=false;
+function load(force,quiet){
+  if(_run){_more=true;return _run}
+  _run=(async()=>{let r;do{_more=false;r=await loadOnce(force,quiet)}while(_more);return r})().finally(()=>{_run=null});
+  return _run
+}
+async function loadOnce(force,quiet){
+  const o=force?{source:'server'}:undefined,
+        tm=p=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),20000))]);
+  const r=await Promise.allSettled([
+    tm(db.collection(RC.C.cards).orderBy('createdAt','desc').limit(1000).get(o)),
+    tm(db.collection(RC.C.log).orderBy('ts','desc').get(o)),
+    tm(db.collection(RC.C.batches).orderBy('createdAt','desc').limit(200).get(o))]);
+  const ok=r.map(x=>x.status==='fulfilled'),bad=r.find(x=>x.status==='rejected');
+  if(ok[0]){S.cards=r[0].value.docs.map(d=>d.data());S.trunc=r[0].value.size>=1000}
+  if(ok[1])S.log=r[1].value.docs.map(d=>d.data());
+  if(ok[2])S.batches=r[2].value.docs.map(d=>Object.assign({id:d.id},d.data()));
+  if(ok.some(Boolean))render();
+  if(bad){console.error(bad.reason);if(!quiet)note(err(bad.reason))}
+  return {ok:ok.every(Boolean),partial:ok.some(Boolean),error:bad&&bad.reason}
+}
 const pill=a=>`<span class="b pill dn d${a}">${a} ${t('دج')}</span>`,badge=s=>`<span class="b ${s}">${t(ST[s])}</span>`;
 const filt=()=>{const q=S.f.q.toLowerCase().replace(/\s+/g,'');return S.cards.filter(c=>(!S.f.st||RC.state(c)===S.f.st)&&(!S.f.am||String(c.amount)===S.f.am)&&(!q||[c.serial,c.code,c.usedBy,c.usedByName,c.usedByCard,c.batchLabel].join(' ').toLowerCase().replace(/\s+/g,'').includes(q)))};
 const th=a=>'<thead><tr>'+a.map(x=>'<th>'+t(x)+'</th>').join('')+'</tr></thead>';
@@ -342,11 +422,11 @@ function render(){
     <td>${s==='used'?'—':s==='cancelled'?`<button class="g s" data-a="restore" data-c="${esc(c.code)}">${t('إعادة تفعيل')}</button>`:`<button class="r s" data-a="cancel" data-c="${esc(c.code)}">${t('إلغاء')}</button>`}</td></tr>`}).join('')||'<tr><td colspan="9">'+t('لا توجد بطاقات.')+'</td></tr>')+'</tbody>';
   $('bt').innerHTML=th(['الدفعة','الفئة','العدد','المستعمل','الإنشاء','الانتهاء','بواسطة','إجراء'])+'<tbody>'+(S.batches.map(b=>{const x=C.filter(c=>c.batchId===b.id);
     return `<tr><td>${esc(b.label||'—')}<br><small class="mono">${esc(b.firstSerial)} → ${esc(b.lastSerial)}</small></td><td>${pill(b.amount)}</td><td>${b.count}</td><td>${x.filter(c=>c.status==='used').length}</td><td>${dt(b.createdAt)}</td><td>${dd(b.expiresAt)}</td><td>${esc(b.createdBy)}</td>
-    <td><button class="r s" data-a="cancel" data-b="${b.id}">${t('إلغاء الدفعة')}</button> <button class="g s" data-a="restore" data-b="${b.id}">${t('تفعيل الدفعة')}</button></td></tr>`}).join('')||'<tr><td colspan="8">'+t('لا توجد دفعات (الدفعات القديمة تظهر هنا أيضاً إن وُجدت).')+'</td></tr>')+'</tbody>';
+    <td><button class="r s" data-a="cancel" data-b="${b.id}">${t('إلغاء الدفعة')}</button> <button class="g s" data-a="restore" data-b="${b.id}">${t('تفعيل الدفعة')}</button> <button class="o s" data-pb="${b.id}">${t('طباعة')}</button> <button class="o s" data-cb="${b.id}">CSV</button></td></tr>`}).join('')||'<tr><td colspan="8">'+t('لا توجد دفعات (الدفعات القديمة تظهر هنا أيضاً إن وُجدت).')+'</td></tr>')+'</tbody>';
   const T={redeem:'استعمال بطاقة',generate:'توليد بطاقات',status:'تغيير حالة'};
   $('lg').innerHTML=th(['الوقت','العملية','الزبون / المُصدِر','البطاقة','الفئة','النتيجة'])+'<tbody>'+S.log.map(x=>`<tr><td>${dt(x.ts)}</td><td>${T[x.type]?t(T[x.type]):esc(x.type)}</td><td>${esc(x.clientName||x.adminId||'—')}${x.clientId?'<br><small class="mono">'+esc(x.clientId)+'</small>':''}</td><td><span class="mono">${esc(x.serial||x.codeMasked||'—')}</span></td><td>${x.amount?x.amount+' '+t('دج'):'—'}</td><td><span class="b ${x.status==='success'?'active':'cancelled'}">${x.status==='success'?t('ناجحة ✓'):t('فاشلة ✕')+(x.reason?' '+esc(x.reason):'')}</span></td></tr>`).join('')+'</tbody>';
 }
-$('q').oninput=e=>{S.f.q=e.target.value;render()};$('fs').onchange=e=>{S.f.st=e.target.value;render()};$('fa').onchange=e=>{S.f.am=e.target.value;render()};$('ref').onclick=()=>{note('');load()};
+$('q').oninput=e=>{S.f.q=e.target.value;render()};$('fs').onchange=e=>{S.f.st=e.target.value;render()};$('fa').onchange=e=>{S.f.am=e.target.value;render()};
 async function act(b,fn){b.disabled=true;try{const r=await fn();note(r!=null?t('تم تحديث {n} بطاقة.',{n:r}):t('تم تغيير حالة البطاقة.'),true);load()}catch(x){console.error(x);note(err(x));b.disabled=false}}
 $('tb').onclick=e=>{const b=e.target.closest('[data-c]');if(b)act(b,async()=>{await RC.setStatus(db,b.dataset.c,b.dataset.a,S.me.name)})};
 $('bt').onclick=e=>{const b=e.target.closest('[data-b]');if(b&&confirm(t(b.dataset.a==='cancel'?'إلغاء كل البطاقات غير المستعملة في هذه الدفعة؟':'إعادة تفعيل البطاقات الملغاة في هذه الدفعة؟')))act(b,()=>RC.setBatchStatus(db,b.dataset.b,b.dataset.a,S.me.name))};
@@ -354,7 +434,6 @@ $('csvAll').onclick=()=>save('smart-transport-cards-'+iso(Date.now())+'.csv',RC.
 let theme='light';try{theme=localStorage.getItem('rc_theme')||'light'}catch(e){}
 function setTheme(m){theme=m;document.documentElement.dataset.theme=m;try{localStorage.setItem('rc_theme',m)}catch(e){}$('thm').textContent=m==='dark'?'☀':'☾'}
 $('thm').onclick=()=>setTheme(theme==='dark'?'light':'dark');
-$('rf').onclick=async()=>{const b=$('rf');b.classList.add('spin');try{if(S.me){note('');await load()}else location.reload()}finally{setTimeout(()=>b.classList.remove('spin'),600)}};
 setTheme(theme);
 setLang(lang);
 </script>
@@ -374,6 +453,121 @@ q.addEventListener('input',f);new MutationObserver(f).observe(tb,{childList:true
 <script>
 /* expose header logo to card visuals */
 (function(){var i=document.querySelector('img.hl');if(i)document.documentElement.style.setProperty('--logo','url("'+i.src+'")')})();
+</script>
+<script>
+/* print + CSV for cards / batches pages */
+(function(){
+function pr(c){document.body.classList.add(c);var d=function(){document.body.classList.remove(c);window.removeEventListener('afterprint',d)};window.addEventListener('afterprint',d);window.print()}
+document.getElementById('prC').onclick=function(){pr('pr-cards')};
+})();
+</script>
+<script>
+/* per-batch print + CSV (uses the app's own data: S, RC, t, esc ...) */
+(function(){
+function cardsOf(id){return S.cards.filter(function(c){return c.batchId===id})}
+function batchOf(id){return S.batches.filter(function(b){return b.id===id})[0]||{}}
+function nm(b){return (b.label||'')||'batch'}
+document.addEventListener('click',function(e){
+ var p=e.target.closest('[data-pb]'),c=e.target.closest('[data-cb]');if(!p&&!c)return;
+ var id=(p||c).dataset.pb||(c).dataset.cb,b=batchOf(id),cs=cardsOf(id);
+ if(c){
+  save('smart-transport-batch-'+String(nm(b)).replace(/[^\w\u0600-\u06FF-]+/g,'_')+'-'+iso(Date.now())+'.csv',RC.csv([['Serial','Card number','Amount DA','Status','Created','Expires','Batch','Redeemed by (ID)','Redeemed by (name)','Transport card','Redeemed at']].concat(cs.map(function(x){return [x.serial,x.code,x.amount,RC.state(x),x.createdAt?new Date(x.createdAt).toISOString():'',x.expiresAt?new Date(x.expiresAt).toISOString():'',x.batchLabel,x.usedBy,x.usedByName,x.usedByCard,x.usedAt?new Date(x.usedAt).toISOString():'']}))));
+  return}
+ var d=document.getElementById('bprint');if(!d){d=document.createElement('div');d.id='bprint';document.body.appendChild(d)}
+ var H=['الرقم التسلسلي','رقم البطاقة','الفئة','الحالة','تاريخ الانتهاء','استعملها'];
+ d.innerHTML='<div class="bh"><div class="bl"></div><div><h1>Smart Transport</h1><p>'+esc(t('الدفعة'))+': <b>'+esc(b.label||'—')+'</b> · '+esc(b.amount)+' DA · '+esc(cs.length)+' '+esc(t('البطاقات'))+'</p><p>'+esc(t('الإنشاء'))+': '+esc(dt(b.createdAt))+' · '+esc(t('الانتهاء'))+': '+esc(dd(b.expiresAt))+' · '+esc(t('بواسطة'))+': '+esc(b.createdBy||'—')+'</p></div></div>'
+ +'<table><thead><tr>'+H.map(function(h){return '<th>'+esc(t(h))+'</th>'}).join('')+'</tr></thead><tbody>'
+ +cs.map(function(x){var st=RC.state(x);return '<tr><td class="m">'+esc(x.serial)+'</td><td class="m">'+esc(grp(x.code))+'</td><td>'+esc(x.amount)+' DA</td><td>'+esc(t(ST[st]||st))+'</td><td>'+esc(dd(x.expiresAt))+'</td><td>'+esc(x.usedByName||x.usedBy||'—')+'</td></tr>'}).join('')+'</tbody></table>';
+ document.body.classList.add('pr-batch');
+ var done=function(){document.body.classList.remove('pr-batch');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print()
+});
+})();
+</script>
+<script>
+/* print any page (cards / batches / log / dashboard) with row range */
+(function(){
+var TB={cards:'tb',batches:'bt',log:'lg'},$=function(i){return document.getElementById(i)};
+function rows(n){return [].slice.call(document.querySelectorAll('#'+TB[n]+' tbody tr')).filter(function(r){return r.style.display!=='none'&&r.children.length>1})}
+function go(n,a,b){
+ if(TB[n])rows(n).forEach(function(r,i){r.dataset.n=i+1;if(i+1<a||i+1>b)r.classList.add('pr-x')});
+ document.body.classList.add('pr-'+n);
+ var d=function(){document.body.classList.remove('pr-'+n);[].forEach.call(document.querySelectorAll('.pr-x,[data-n]'),function(r){r.classList.remove('pr-x');r.removeAttribute('data-n')});window.removeEventListener('afterprint',d)};
+ window.addEventListener('afterprint',d);window.print()}
+function ask(n){
+ if(!TB[n]){go(n);return}
+ var c=rows(n).length;if(c<2){go(n,1,c);return}
+ var o=document.createElement('div');o.id='prdlg';
+ o.innerHTML='<div role="dialog" aria-modal="true"><h3>'+t('طباعة')+'</h3><p class="sub">'+esc(t('عدد الصفوف: {n}',{n:c}))+'</p><div class="r2"><div><label for="pf">'+esc(t('من الصف'))+'</label><input id="pf" type="number" min="1" max="'+c+'" value="1"></div><div><label for="pt">'+esc(t('إلى الصف'))+'</label><input id="pt" type="number" min="1" max="'+c+'" value="'+c+'"></div></div><div class="bt2"><button id="pok">'+esc(t('طباعة'))+'</button><button class="o" id="pno">'+esc(t('إلغاء'))+'</button></div></div>';
+ document.body.appendChild(o);var f=$('pf'),e=$('pt');f.focus();f.select();
+ var close=function(){o.remove()};
+ var ok=function(){var a=Math.max(1,Math.min(c,parseInt(f.value)||1)),b=Math.max(1,Math.min(c,parseInt(e.value)||c));if(a>b){var x=a;a=b;b=x}close();go(n,a,b)};
+ $('pok').onclick=ok;$('pno').onclick=close;o.addEventListener('keydown',function(k){if(k.key==='Enter')ok();if(k.key==='Escape')close()});
+ o.addEventListener('click',function(k){if(k.target===o)close()})}
+$('prC').onclick=function(){ask('cards')};$('prB').onclick=function(){ask('batches')};$('prL').onclick=function(){ask('log')};$('prD').onclick=function(){ask('dash')};
+$('csvB').onclick=function(){
+ var rs=[].slice.call(document.querySelectorAll('#bt tr')).filter(function(r){return r.children.length>1}).map(function(r){var c=[].slice.call(r.children);c.pop();return c.map(function(x){return x.innerText.replace(/\s*\n\s*/g,' ').trim()})});
+ var csv='\ufeff'+rs.map(function(r){return r.map(function(v){return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='smart-transport-batches-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()}
+})();
+</script>
+<script>
+/* total counters for batches + log */
+(function(){
+function cnt(tid,pid){var tb=document.getElementById(tid),p=document.getElementById(pid);if(!tb||!p)return;
+ var n=[].filter.call(tb.querySelectorAll('tbody tr'),function(r){return r.style.display!=='none'&&r.children.length>1}).length;
+ var v=n?t('العدد الإجمالي: {n}',{n:n}):'';if(p.textContent!==v)p.textContent=v}
+[['bt','bc'],['lg','lc']].forEach(function(x){var tb=document.getElementById(x[0]);
+ new MutationObserver(function(){cnt(x[0],x[1])}).observe(tb,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});cnt(x[0],x[1])})
+})();
+</script>
+<script>
+/* warn before losing freshly generated PINs */
+(function(){
+var saved=null;
+function unsaved(){return typeof S!=='undefined'&&S.gen&&S.gen!==saved}
+window.stUnsaved=unsaved;
+function mark(){if(S.gen)saved=S.gen}
+['csvNew','prn'].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener('click',mark)});
+window.addEventListener('beforeunload',function(e){if(unsaved()){e.preventDefault();e.returnValue=''}});
+document.addEventListener('click',function(e){
+ var b=e.target.closest('#hide,#gen');if(!b||!unsaved())return;
+ if(!confirm(t('لم تُصدّر أو تطبع البطاقات الجديدة بعد، وستضيع الأرقام السرية (PIN) نهائياً. هل تريد المتابعة؟'))){e.stopImmediatePropagation();e.preventDefault()}
+},true);
+})();
+</script>
+<script>
+/* refresh: ONE handler for the header icon (#rf) and the cards-tab button (#ref).
+   - one request at a time, 20 s timeout, data read from the server (not cache)
+   - the icon finishes its current turn, then stops; toast shows time + what's new / what failed
+   - Shift/Ctrl/Cmd+click = full page reload (the unsaved-PIN warning still applies) */
+(function(){
+var rf=document.getElementById('rf'),rb=document.getElementById('ref'),busy=false,tm;
+function toast(m,bad){var e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}
+ e.textContent=m;e.classList.toggle('err',!!bad);e.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){e.classList.remove('on')},bad?3800:2400)}
+function titles(){var s=t('تحديث')+' — Shift+click: '+t('إعادة تحميل كاملة');rf.title=s;rf.setAttribute('aria-label',s)}
+function stopSpin(){var sv=rf.querySelector('svg'),done=false,end=function(){if(done)return;done=true;rf.classList.remove('spin')};
+ if(sv)sv.addEventListener('animationiteration',end,{once:true});setTimeout(end,800)}
+async function go(ev){
+ if(ev&&(ev.shiftKey||ev.ctrlKey||ev.metaKey)){location.reload();return}
+ if(!S.me){location.reload();return}
+ if(busy)return;
+ if(window.stUnsaved&&window.stUnsaved()&&!confirm(t('لم تُصدّر أو تطبع البطاقات الجديدة بعد، وستضيع الأرقام السرية (PIN) نهائياً. هل تريد المتابعة؟')))return;
+ busy=true;rf.classList.add('spin');rf.disabled=true;if(rb)rb.disabled=true;
+ var c0=S.cards.length,l0=S.log.length,t0=Date.now(),r;note('');
+ try{r=await load(true,true)}catch(e){r={ok:false,error:e}}
+ await new Promise(function(z){setTimeout(z,Math.max(0,600-(Date.now()-t0)))});
+ if(r.ok){
+  var d=new Date(),m=t('تم التحديث ✓')+' · '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),
+      nl=S.log.length-l0,nc=S.cards.length-c0;
+  if(nl>0)m+=' · '+t('عمليات جديدة: {n}',{n:nl});
+  if(nc>0)m+=' · '+t('بطاقات جديدة: {n}',{n:nc});
+  toast(m)
+ }else toast(r.partial?t('تعذّر تحديث جزء من البيانات.'):err(r.error||{}),true);
+ stopSpin();rf.disabled=false;if(rb)rb.disabled=false;busy=false
+}
+rf.onclick=go;if(rb)rb.onclick=go;titles();
+document.getElementById('langs').addEventListener('click',function(){setTimeout(titles,0)});
+})();
 </script>
 </body>
 </html>
