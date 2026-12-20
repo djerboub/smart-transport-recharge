@@ -123,6 +123,23 @@ main,section,.card{min-width:0}.scroll{max-width:100%}
 #t-cards td button{min-height:30px;height:30px;padding:0 10px;font-size:12px;border-radius:9px}
 #t-cards .b{padding:2px 9px;font-size:11.5px}
 #t-cards .tools{gap:8px}#t-cards .tools>*{flex:1 1 150px}#t-cards .tools button{flex:0 0 auto}
+
+/* ===== recharge-card style category picks ===== */
+.picks{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pick{height:128px;padding:12px 14px 10px;position:relative;border-radius:16px;
+background:radial-gradient(circle at 88% 115%,rgba(255,255,255,.16) 0 34%,transparent 35%),linear-gradient(135deg,var(--c1),var(--c2))}
+.pick:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 11px)}
+.pick>*{position:relative}
+.pick .ph,.pick .pm,.pick .pf{display:flex;align-items:center;gap:7px;width:100%}
+.pick .lg{width:24px;height:24px;border-radius:7px;background:#fff var(--logo,none) center/80% no-repeat;flex:none}
+.pick small{font-size:8.5px;line-height:1.15;letter-spacing:.6px}
+.pick em{margin-inline-start:auto;font-style:normal;font-size:7px;font-weight:800;letter-spacing:.6px;padding:2px 7px;border:1px solid rgba(255,255,255,.75);border-radius:99px}
+.pick .pm{justify-content:space-between}.pick b{font-size:34px;line-height:1;font-weight:800}.pick b i{font-size:13px}
+.pick .sc{width:58px;height:26px;border-radius:6px;background:linear-gradient(135deg,#f4f6f8,#aeb7c0 55%,#e9edf0);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.pick .sc u{text-decoration:none;font-size:6.5px;font-weight:800;color:#3b4652;letter-spacing:.8px}
+.pick .pf{justify-content:space-between;font-size:8.5px;font-weight:700;opacity:.95}
+.pick.on{border-color:transparent;outline:3px solid var(--teal);outline-offset:2px;transform:translateY(-3px)}
+.pick.on:after{top:-10px;inset-inline-end:auto;left:-10px;width:24px;height:24px;border-radius:50%;background:var(--teal-d);border:2px solid #fff;display:grid;place-items:center;font-size:13px}
 </style>
 </head>
 <body>
@@ -287,7 +304,7 @@ auth.onAuthStateChanged(async u=>{
 });
 
 function init(){
-  $('picks').innerHTML=RC.DENOMS.map(a=>`<button type="button" class="pick dn d${a}" data-a="${a}"><small>SMART TRANSPORT</small><b>${a} <i>DA</i></b></button>`).join('');pick(S.amount);
+  $('picks').innerHTML=RC.DENOMS.map(a=>`<button type="button" class="pick dn d${a}" data-a="${a}"><span class="ph"><span class="lg"></span><small>SMART<br>TRANSPORT</small><em>RECHARGE CARD</em></span><span class="pm"><b>${a} <i>DA</i></b><span class="sc"><u>SCRATCH</u></span></span><span class="pf"><span>S/N ST-••••••••</span><span>بطاقة شحن</span></span></button>`).join('');pick(S.amount);
   $('val').innerHTML=RC.VALID.map(n=>`<option value="${n}"${n===12?' selected':''}>${t('{n} شهر',{n})}</option>`).join('');
   $('fs').innerHTML='<option value="">'+t('كل الحالات')+'</option>'+Object.keys(ST).map(k=>`<option value="${k}">${t(ST[k])}</option>`).join('');
   $('fa').innerHTML='<option value="">'+t('كل الفئات')+'</option>'+RC.DENOMS.map(a=>`<option value="${a}">${a} DA</option>`).join('');
@@ -353,6 +370,10 @@ document.getElementById('zo').ondblclick=document.getElementById('zi').ondblclic
 (function(){var q=document.getElementById('lq'),tb=document.getElementById('lg');if(!q||!tb)return;
 function f(){var v=q.value.trim().toLowerCase();tb.querySelectorAll('tbody tr').forEach(function(r){r.style.display=!v||r.textContent.toLowerCase().indexOf(v)>-1?'':'none'})}
 q.addEventListener('input',f);new MutationObserver(f).observe(tb,{childList:true,subtree:true})})();
+</script>
+<script>
+/* expose header logo to card visuals */
+(function(){var i=document.querySelector('img.hl');if(i)document.documentElement.style.setProperty('--logo','url("'+i.src+'")')})();
 </script>
 </body>
 </html>
