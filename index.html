@@ -233,6 +233,7 @@ body:has(#login:not([hidden])){background:linear-gradient(180deg,#0b2340,#071a2f
 .back .cols>div{background:rgba(0,0,0,.28);border-radius:2.5mm;padding:1.5mm 2mm}
 .back b{display:block;font-size:9.5px}.back ol{margin:1mm 0 0;padding-inline-start:3.6mm;font-size:8px;line-height:1.55}
 .back .nb{font-size:8px;text-align:center}
+.pc.back .cols{margin:1mm 0;gap:1.5mm;min-height:0}.pc.back .cols>div{padding:1mm 1.6mm}.pc.back ol{margin:.6mm 0 0;font-size:7px;line-height:1.38}.pc.back .code i{font-style:normal}.pc.back .code{display:flex;justify-content:center;direction:ltr;text-align:center;white-space:nowrap;font-size:6.6px;font-weight:800;background:rgba(255,255,255,.18);border-radius:1mm;margin-top:.3mm}
 #duplex{display:none}
 @media(max-width:420px){.flip{zoom:.86}}
 @media print{
@@ -304,7 +305,7 @@ body:has(#login:not([hidden])){background:linear-gradient(180deg,#0b2340,#071a2f
       tx.set(meta, { last: last + count }, { merge: true }); return last + 1;
     });
     const now = Date.now(), ex = new Date(now); ex.setMonth(ex.getMonth() + months);
-    // نفس صيغة الموقع الرئيسي: رمز 16 رقماً، ومعرّف الوثيقة = SHA-256('stvc:' + الرمز)، والرمز لا يُخزَّن
+    // نفس صيغة الموقع الرئيسي: رمز 16 رقماً، ومعرّف الوثيقة = SHA-256('stvc:' + الرمز)، ويُحفظ الرمز في الحقل code ليعرضه الموقع الرئيسي
     const sha = async v => Array.from(new Uint8Array(await cr().subtle.digest('SHA-256', new TextEncoder().encode('stvc:' + v))), x => x.toString(16).padStart(2, '0')).join('');
     const codes = [], seen = new Set();
     while (codes.length < count) {
@@ -315,7 +316,7 @@ body:has(#login:not([hidden])){background:linear-gradient(180deg,#0b2340,#071a2f
     const batchRef = db.collection(C.batches).doc(), docs = [], cards = [];
     for (let i = 0; i < count; i++) {
       const [code, key] = codes[i], serial = 'ST-' + String(start + i).padStart(8, '0');
-      docs.push([key, { serial, amount, status: 'active', batchId: batchRef.id, batchLabel: label, createdBy: o.issuer || '', createdAt: now, expiresAt: ex.getTime(),
+      docs.push([key, { code, serial, amount, status: 'active', batchId: batchRef.id, batchLabel: label, createdBy: o.issuer || '', createdAt: now, expiresAt: ex.getTime(),
         usedAt: null, usedBy: null, usedByName: null, usedByCard: null, transactionId: null }]);
       cards.push({ code, serial, amount, createdAt: now, expiresAt: ex.getTime() });   // الرمز يظهر هنا فقط
     }
@@ -451,7 +452,7 @@ $('gen').onclick=async()=>{const b=$('gen');b.disabled=true;note('');
 function renderGen(){const g=S.gen;$('res').hidden=!g;if(!g)return;$('resT').textContent=t('تم توليد {n} بطاقة',{n:g.cards.length});
   $('grid').innerHTML=g.cards.map(c=>`<div class="flip" tabindex="0" title="اضغط لقلب البطاقة" onclick="this.classList.toggle('on')" onkeydown="if(event.key==='Enter')this.classList.toggle('on')"><div class="in">${cardFront(c)}${cardBack(c)}</div></div>`).join('')}
 function cardFront(c){return `<div class="pc dn d${c.amount}"><div class="t"><span class="lg"></span><b>SMART<br>TRANSPORT</b><span>RECHARGE CARD</span></div><div class="mid"><div class="a">${c.amount} <i>DA</i></div><div class="s">${grp(c.code)}</div></div><div class="dates" dir="rtl"><div><small>تاريخ الإنشاء</small><bdi>${iso(c.createdAt)}</bdi></div><div class="end"><small>صالحة إلى غاية</small><bdi>${iso(c.expiresAt)}</bdi></div></div><div class="f"><span>S/N ${esc(c.serial)}</span><span>بطاقة شحن</span></div></div>`}
-function cardBack(c){const li=a=>'<ol>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';return `<div class="pc back dn d${c.amount}"><h4>طريقة الاستعمال</h4><div class="cols"><div><b>🌐 عبر الموقع</b>${li(['ادخل إلى حسابك','افتح «بطاقات الشحن»','اكتب رقم بطاقة النقل','أدخل الرمز (16 رقماً)','اضغط «تحقق» ثم «تأكيد»'])}</div><div><b>☎ بالهاتف 8484</b>${li(['اتصل بالرقم 8484','اختر «شحن بطاقة النقل»','أدخل رقم هاتف حسابك','أدخل الرمز (16 رقماً)','انتظر رسالة التأكيد'])}</div></div><div class="nb">الرمز يُستعمل مرة واحدة فقط، لا تشاركه · ${esc(c.serial)}</div></div>`}
+function cardBack(c){const code='<span class="code" dir="ltr"><i>*840*</i><i dir="rtl">رقم بطاقة النقل</i><i>*</i><i dir="rtl">الرمز السري</i><i>#</i></span>',li=a=>'<ol>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';return `<div class="pc back dn d${c.amount}"><h4>طريقة الاستعمال</h4><div class="cols"><div><b>① عبر الموقع 🌐</b>${li(['ادخل إلى موقع Smart Transport وسجّل الدخول إلى حسابك.','افتح صفحة بطاقات شحن Smart Transport.','أدخل رقم بطاقة النقل والرمز السري الموجود على بطاقة الشحن.','يُنشأ كود الشحن تلقائياً بالصيغة:'+code,'اضغط على زر «شحن البطاقة» وانتظر تأكيد العملية.'])}</div><div><b>② عبر الهاتف 📱</b>${li(['افتح تطبيق الاتصال في هاتفك.','أدخل كود الشحن بالصيغة:'+code,'اضغط على زر الاتصال لتأكيد عملية الشحن.','انتظر رسالة تأكيد نجاح العملية.'])}</div></div><div class="nb">الرمز يُستعمل مرة واحدة فقط، لا تشاركه · ${esc(c.serial)}</div></div>`}
 /* طباعة على الوجهين: 8 بطاقات في الورقة، وصفحة الظهر معكوسة الأعمدة (القلب على الحافة الطويلة) */
 function printDuplex(){if(!S.gen)return;let d=$('duplex');if(!d){d=document.createElement('div');d.id='duplex';document.body.appendChild(d)}
  let h='';const C=S.gen.cards;for(let i=0;i<C.length;i+=8){const p=C.slice(i,i+8),back=[];for(let j=0;j<p.length;j+=2)back.push(p[j+1]?cardBack(p[j+1]):'<div></div>',cardBack(p[j]));
